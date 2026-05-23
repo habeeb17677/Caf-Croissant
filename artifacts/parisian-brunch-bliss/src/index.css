@@ -1,0 +1,201 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-coffee: var(--coffee);
+  --color-cream: var(--cream);
+  --color-noir: var(--noir);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --shadow-luxury: 0 30px 80px -20px color-mix(in oklab, var(--noir) 35%, transparent);
+  --shadow-glow-gold: 0 0 40px color-mix(in oklab, var(--gold) 45%, transparent);
+  --shadow-soft: 0 10px 40px -10px color-mix(in oklab, var(--coffee) 25%, transparent);
+
+  --gradient-gold: linear-gradient(135deg, oklch(0.78 0.13 80), oklch(0.88 0.11 85), oklch(0.7 0.14 70));
+  --gradient-cream: linear-gradient(180deg, var(--cream), oklch(0.97 0.02 70));
+  --gradient-hero: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--noir) 30%, transparent) 50%, color-mix(in oklab, var(--noir) 80%, transparent) 100%);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.97 0.018 75);
+  --foreground: oklch(0.18 0.02 40);
+  --card: oklch(0.98 0.012 80);
+  --card-foreground: oklch(0.2 0.02 40);
+  --popover: oklch(0.98 0.012 80);
+  --popover-foreground: oklch(0.2 0.02 40);
+
+  --primary: oklch(0.18 0.015 40);
+  --primary-foreground: oklch(0.97 0.018 75);
+
+  --secondary: oklch(0.92 0.025 75);
+  --secondary-foreground: oklch(0.22 0.02 40);
+
+  --muted: oklch(0.93 0.018 75);
+  --muted-foreground: oklch(0.45 0.025 50);
+
+  --accent: oklch(0.88 0.05 70);
+  --accent-foreground: oklch(0.2 0.02 40);
+
+  --gold: oklch(0.78 0.13 80);
+  --gold-soft: oklch(0.88 0.08 82);
+  --coffee: oklch(0.35 0.06 45);
+  --cream: oklch(0.96 0.022 78);
+  --noir: oklch(0.14 0.012 40);
+
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.97 0 0);
+
+  --border: oklch(0.86 0.02 70);
+  --input: oklch(0.9 0.02 70);
+  --ring: oklch(0.78 0.13 80);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .text-gold { color: var(--gold); }
+  .bg-noir { background-color: var(--noir); }
+  .text-cream { color: var(--cream); }
+  .font-display { font-family: var(--font-display); }
+  .font-script { font-family: var(--font-script); }
+  .font-serif { font-family: var(--font-serif); }
+
+  .glass {
+    background: color-mix(in oklab, var(--cream) 60%, transparent);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid color-mix(in oklab, var(--gold) 20%, transparent);
+  }
+  .glass-dark {
+    background: color-mix(in oklab, var(--noir) 55%, transparent);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid color-mix(in oklab, var(--gold) 25%, transparent);
+  }
+  .gold-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gold-border { border-color: var(--gold); }
+  .shadow-luxury { box-shadow: var(--shadow-luxury); }
+  .shadow-gold { box-shadow: var(--shadow-glow-gold); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .bg-gradient-gold { background: var(--gradient-gold); }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+
+  .hover-lift {
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+  }
+  .hover-lift:hover { transform: translateY(-6px); box-shadow: var(--shadow-luxury); }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-20px) rotate(8deg); }
+  }
+  .animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .shimmer {
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--gold) 30%, transparent), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px color-mix(in oklab, var(--gold) 40%, transparent); }
+    50% { box-shadow: 0 0 50px color-mix(in oklab, var(--gold) 70%, transparent); }
+  }
+  .animate-glow { animation: glow-pulse 3s ease-in-out infinite; }
+}
+
+html, body { overflow-x: hidden; max-width: 100vw; }
+img, video { max-width: 100%; height: auto; }
+
+@media (max-width: 360px) {
+  h1 { font-size: clamp(2rem, 10vw, 2.6rem) !important; line-height: 1.1; }
+  h2 { font-size: clamp(1.5rem, 7vw, 2rem) !important; }
+  .glass, .glass-dark { border-radius: 1rem; }
+}
+
+@media (max-width: 480px) {
+  section { padding-left: 1rem !important; padding-right: 1rem !important; }
+  .shadow-luxury { box-shadow: 0 12px 30px -10px color-mix(in oklab, var(--noir) 30%, transparent); }
+  button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: clamp(2.4rem, 8vw, 3.4rem); line-height: 1.1; }
+  h2 { font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.15; }
+  h3 { font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
+  p { font-size: 1rem; }
+  .animate-float-slow { animation-duration: 12s; }
+  .animate-glow { animation-duration: 4s; }
+}
+
+@media (max-width: 1024px) {
+  section { padding-top: 4rem; padding-bottom: 4rem; }
+}
+
+@media (min-width: 1440px) {
+  .max-w-7xl { max-width: 84rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

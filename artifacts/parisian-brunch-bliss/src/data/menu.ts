@@ -1,0 +1,173 @@
+export type MenuItem = {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  image: string;
+  bestSeller?: boolean;
+};
+
+export const categories = [
+  "All",
+  "Croissants",
+  "French Toast",
+  "Crepes",
+  "Coffee",
+  "Sandwiches",
+  "Breakfast",
+  "Baguettes",
+  "Pastries",
+];
+
+export const menu: MenuItem[] = [
+  {
+    id: "almond-croissant",
+    name: "Almond Croissant",
+    description: "Buttery, flaky croissant filled with almond cream and toasted almonds.",
+    price: 5.5,
+    category: "Croissants",
+    image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80",
+    bestSeller: true,
+  },
+  {
+    id: "ham-cheese-croissant",
+    name: "Ham & Cheese Croissant",
+    description: "Warm croissant layered with French ham and melted Gruyère.",
+    price: 6.5,
+    category: "Croissants",
+    image: "https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "classic-croissant",
+    name: "Classic Butter Croissant",
+    description: "Our signature, baked fresh every morning with French butter.",
+    price: 4.0,
+    category: "Croissants",
+    image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "caramel-apple-toast",
+    name: "Caramelized Apples French Toast",
+    description: "Brioche soaked in vanilla custard, topped with caramelized apples & maple.",
+    price: 14.5,
+    category: "French Toast",
+    image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=900&q=80",
+    bestSeller: true,
+  },
+  {
+    id: "berry-french-toast",
+    name: "Berry Brioche French Toast",
+    description: "Golden brioche with fresh berries, mascarpone, and powdered sugar.",
+    price: 13.5,
+    category: "French Toast",
+    image: "https://images.unsplash.com/photo-1565299543923-37dd37887442?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "nutella-crepe",
+    name: "Nutella Crepe",
+    description: "Thin French crepe filled with warm Nutella and banana slices.",
+    price: 10.0,
+    category: "Crepes",
+    image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=900&q=80",
+    bestSeller: true,
+  },
+  {
+    id: "savory-crepe",
+    name: "Ham & Gruyère Crepe",
+    description: "Savory buckwheat crepe with French ham, Gruyère, and farm egg.",
+    price: 12.0,
+    category: "Crepes",
+    image: "https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "cappuccino",
+    name: "Cappuccino",
+    description: "Espresso with steamed milk and silky velvet foam art.",
+    price: 5.0,
+    category: "Coffee",
+    image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=80",
+    bestSeller: true,
+  },
+  {
+    id: "cafe-au-lait",
+    name: "Café au Lait",
+    description: "Classic French coffee with hot steamed milk, served in a bowl.",
+    price: 4.5,
+    category: "Coffee",
+    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "espresso",
+    name: "Espresso",
+    description: "Rich, full-bodied shot of our signature French roast.",
+    price: 3.5,
+    category: "Coffee",
+    image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "baguette-sandwich",
+    name: "Fresh Baguette Sandwich",
+    description: "Crusty baguette with prosciutto, brie, arugula, and fig jam.",
+    price: 11.0,
+    category: "Sandwiches",
+    image: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "croque-monsieur",
+    name: "Croque Monsieur",
+    description: "Toasted ham & Gruyère with creamy béchamel.",
+    price: 13.0,
+    category: "Sandwiches",
+    image: "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "quiche",
+    name: "Quiche Lorraine",
+    description: "Buttery crust filled with smoked bacon, eggs, and Gruyère.",
+    price: 9.5,
+    category: "Breakfast",
+    image: "https://images.unsplash.com/photo-1568051243851-f9b136146e97?auto=format&fit=crop&w=900&q=80",
+    bestSeller: true,
+  },
+  {
+    id: "eggs-benedict",
+    name: "Eggs Benedict Parisien",
+    description: "Poached eggs on brioche with smoked salmon and hollandaise.",
+    price: 16.0,
+    category: "Breakfast",
+    image: "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "fresh-baguette",
+    name: "Fresh Artisan Baguette",
+    description: "Crisp golden crust, tender airy crumb — baked twice daily.",
+    price: 4.5,
+    category: "Baguettes",
+    image: "https://images.unsplash.com/photo-1568471173242-461f0a730452?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "pain-au-chocolat",
+    name: "Pain au Chocolat",
+    description: "Laminated pastry wrapped around French dark chocolate batons.",
+    price: 4.75,
+    category: "Pastries",
+    image: "https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "macarons",
+    name: "Assorted Macarons",
+    description: "Six classic Parisian macarons in delicate seasonal flavors.",
+    price: 12.0,
+    category: "Pastries",
+    image: "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    id: "tarte-citron",
+    name: "Tarte au Citron",
+    description: "Silky lemon curd in a buttery sablé crust with torched meringue.",
+    price: 7.5,
+    category: "Pastries",
+    image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80",
+  },
+];

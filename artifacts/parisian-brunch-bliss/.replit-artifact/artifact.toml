@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Parisian Brunch Bliss"
+version = "1.0.0"
+id = "artifacts/parisian-brunch-bliss"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24355
+
+[services.development]
+run = "pnpm --filter @workspace/parisian-brunch-bliss run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/parisian-brunch-bliss", "run", "build" ]
+publicDir = "artifacts/parisian-brunch-bliss/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24355"
+BASE_PATH = "/"
